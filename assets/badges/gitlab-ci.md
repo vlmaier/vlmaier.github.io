@@ -1,1 +1,0 @@
-<img src="https://img.shields.io/badge/gitlab%20ci-FC6D26.svg?style=for-the-badge&logo=gitlab&logoColor=white">

@@ -1,7 +1,7 @@
-title: technical capital
+title: Vladas Maier
 email: vladas.mr@gmail.com
 description: >-
-  I blog about things I find out for myself and have an urge to share them with the Internet. Maybe someone else will find it useful...
+  Lead Software Engineer in Regensburg. Projects, tools, and creative work.
 
 domain: vlmaier.github.io
 url: https://vlmaier.github.io
@@ -9,8 +9,6 @@ url: https://vlmaier.github.io
 github_username: vlmaier
 linkedin_username: vladas-maier
 rss: rss
-
-theme: minima
 
 plugins:
   - jekyll-feed
@@ -26,15 +24,9 @@ kramdown:
     block:
       line_numbers: true
 
-show_excerpts: true
-
-include:
-  - "_assets"
-
 header_pages:
   - about.md
-  - collections.md
-  - projects.md
+  - archive.md
   - privacy-policy.md
 
 tag_page_layout: tag-page

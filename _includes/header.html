@@ -1,0 +1,20 @@
+<header class="site-header">
+  <a href="{{ '/' | relative_url }}" class="brand-link">
+    <span class="avatar-frame avatar-sm">
+      <img src="{{ '/assets/images/photo.jpeg' | relative_url }}" alt="Vladas Maier">
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">Vladas Maier</span>
+      <span class="brand-role">Lead Software Engineer</span>
+    </span>
+  </a>
+
+  <nav class="nav-pill-group" aria-label="Primary">
+    <a href="{{ '/' | relative_url }}"
+       class="nav-pill{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}">Projects</a>
+    <a href="{{ '/about' | relative_url }}"
+       class="nav-pill{% if page.url == '/about' or page.url == '/about/' or page.url == '/about.html' %} is-active{% endif %}">About</a>
+    <a href="{{ '/archive' | relative_url }}"
+       class="nav-pill{% if page.url == '/archive' or page.url == '/archive/' or page.layout == 'post' or page.layout == 'tag-page' %} is-active{% endif %}">Archive</a>
+  </nav>
+</header>

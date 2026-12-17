@@ -1,34 +1,27 @@
 ---
 layout: default
 ---
-<article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="narrow-wrap anim-1" itemscope itemtype="https://schema.org/BlogPosting">
+  <a href="{{ '/archive' | relative_url }}" class="post-archive-banner f-mono">
+    <span>&larr; Notes Archive</span>
+    <span>&middot;</span>
+    <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+      {{ page.date | date: "%b %-d, %Y" }}
+    </time>
+  </a>
 
-    <header class="post-header">
-        <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-        <p class="post-meta">
-            <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-                {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-                {{ page.date | date: date_format }}
-            </time>
-            {%- if page.author -%}
-            • <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-              <span class="p-author h-card"
-                    itemprop="name">{{ page.author }}</span></span>
-            {%- endif -%}
-        </p>
-    </header>
-
+  <header style="margin-bottom: 28px;">
+    <h1 class="archive-heading" itemprop="name headline">{{ page.title | escape }}</h1>
     {%- if page.tags != empty -%}
-    <span>[
-        {% for tag in page.tags %}
-        {% capture tag-name %}{{ tag }}{% endcapture %}
-        <a href="/tags/{{ tag-name }}"><code class="tag"><nobr>{{ tag-name }}</nobr></code></a>
-        {% endfor %}
-    ]</span>
-    <p>&nbsp;</p>
-    {%- endif -%}
-
-    <div class="post-content e-content" itemprop="articleBody">
-        {{ content }}
+    <div style="margin-top: 12px;">
+      {%- for tag in page.tags -%}
+      <a href="/tags/{{ tag }}" class="post-tag-pill f-mono">{{ tag }}</a>
+      {%- endfor -%}
     </div>
+    {%- endif -%}
+  </header>
+
+  <div class="prose-obsidian" itemprop="articleBody">
+    {{ content }}
+  </div>
 </article>

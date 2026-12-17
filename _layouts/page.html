@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<div class="narrow-wrap anim-1">
+  {%- if page.title -%}
+  <h1 class="archive-heading">{{ page.title | escape }}</h1>
+  {%- endif -%}
+  <div class="prose-obsidian">
+    {{ content }}
+  </div>
+</div>

@@ -1,14 +1,17 @@
 ---
-layout: page
+layout: default
 ---
-
-<div class="post">
-  <h1>Tag: {{ page.tag }}</h1>
-  <ul>
-    {% for post in site.tags[page.tag] %}
-    <li><a href="{{ post.url }}">{{ post.title }}</a> ({{ post.date | date_to_string }})<br>
-      {{ post.description }}
-    </li>
-    {% endfor %}
-  </ul>
+<div class="narrow-wrap anim-1">
+  <a href="{{ '/archive' | relative_url }}" class="post-archive-banner f-mono">
+    <span>&larr; Notes Archive</span>
+  </a>
+  <h1 class="archive-heading">Tag: {{ page.tag | escape }}</h1>
+  <div class="archive-list">
+    {%- for post in site.tags[page.tag] -%}
+    <a href="{{ post.url | relative_url }}" class="archive-row">
+      <span class="archive-post-title">{{ post.title | escape }}</span>
+      <span class="archive-post-date f-mono">{{ post.date | date: "%b %Y" }}</span>
+    </a>
+    {%- endfor -%}
+  </div>
 </div>

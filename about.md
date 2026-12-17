@@ -1,165 +1,34 @@
 ---
-layout: page
+layout: default
 title: About
 permalink: /about
 ---
+<div class="narrow-wrap anim-1">
+  <div class="about-hero">
+    <span class="avatar-frame avatar-lg">
+      <img src="/assets/images/photo.jpeg" alt="Vladas Maier">
+    </span>
+    <div>
+      <h1 class="about-title">Vladas Maier</h1>
+      <p class="about-sub">Lead Software Engineer &middot; Regensburg</p>
+    </div>
+  </div>
 
-<img class="profile-photo" src="/assets/images/photo.jpeg">
+  <div class="prose-obsidian">
+    <p>
+      I have spent the past decade working on backend systems and IT security, moving over the years from writing every line myself, to reading code most of the day, to building software with AI that is actually secure, scalable, performant, and production-ready.
+    </p>
+    <p>
+      Outside of work, I enjoy projects where engineering and taste overlap: generating sci-fi and surrealist visuals as <em>Prompt Artisan</em>, maintaining a minimal techno playlist on Spotify, reading classic fiction, and playing games on my Steam Deck.
+    </p>
+  </div>
 
-I am a problem solver with solution-oriented approach and very passionate software engineer. Most of my professional experience I gained during backend development with a focus on cloud computing and IT security. I am capable of doing several tasks across of all software engineering stages, including requirements engineering, development of architectural design, writing technical specifications, creating prototypes and tracer code, developing solutions, continuous integration, code reviews, quality assurance, writing documentation and rollout. I am a team player and enjoy developing solutions together on a higher level, which can be implemented then independently.
-
-I am familiar with modern software development methods and tools such as Agile (Manifesto), Scrum or Kanban and always support the approach that best suits the team. Writing clean code is very important to me and I work by the boy-scout rule: *"Always leave the code better than you found it."*
-
-<br>
-<hr>
-<br>
-
-### Professional Experience
-<h3 class="right">Tech Stack</h3>
-
-<br>
-
-#### September 2023 – today
-#### **Tech Lead** @ <a href="https://www.dracoon.com/en/home">DRACOON GmbH</a>
-
-<div class="tech-stack right">
-{% capture badges %}
-{% include_relative assets/badges/_tl-dracoon-badges.md %}
-{% endcapture %}
-{{ badges | markdownify }}
+  <div class="about-footer-bar">
+    <span>Work history, tech stack, and education live on LinkedIn.</span>
+    <a href="https://www.linkedin.com/in/vladas-maier" target="_blank" rel="noopener" class="action-btn">
+      <svg class="ic-14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <span>LinkedIn</span>
+      <svg class="ic-12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
 </div>
-
-**Backend Development** / **Architecture** / **Leadership**
-
-- Proactive research on various technical topics for improving scalability and stability
-- Continuous improvement of SDLC processes for achieving greater team efficiency
-- Automation of SDLC phases such as testing, deployment and maintenance
-- Making and documenting architectural decisions in form of decision records
-- Leading the backend guild consisting of several cross-functional teams to success
-- Gaining initial leadership experience in my first leadership role
-- Implementation of various refactorings as a member of the architecture team
-- Monitoring the infrastructure and raising issues early
-- Development and maintenance of CI pipelines
-- Support in release management
-
-<br>
-
-#### March 2023 – August 2023
-#### **Senior Backend Engineer** @ <a href="https://goyahealth.de/en/">Goya Health</a>
-
-<div class="tech-stack right">
-{% capture badges %}
-{% include_relative assets/badges/_sse-goya-badges.md %}
-{% endcapture %}
-{{ badges | markdownify }}
-</div>
-
-**Backend Development** / **DevOps**
-
-- Leading and executing a complete switch of an IdP provider; from Azure AD B2C to Auth0
-- Development of smaller features for different services communicating with each other via REST-API
-- Specification and implementation of refactoring proposals
-- Being part of setting up the very first production environment
-- Being part of maintaining the development, staging and production environment
-- Setting up monitoring solutions to observe critical parts of the infrastructure
-- Monitoring the infrastructure and raising issues early
-- Development and maintenance of CI pipelines
-- Support in release management
-
-<br>
-
-#### July 2021 – February 2023
-#### **Senior Software Engineer** @ <a href="https://www.dracoon.com/en/home">DRACOON GmbH</a>
-
-<div class="tech-stack right">
-{% capture badges %}
-{% include_relative assets/badges/_sse-dracoon-badges.md %}
-{% endcapture %}
-{{ badges | markdownify }}
-</div>
-
-**Backend Development** / **Architecture**
-
-- Specification and development of product features; mainly as a set of REST-APIs
-- Development of multiple services communicating with each other via REST-API or messaging queue
-- Transformation of a monolithic Spring application to a Spring Boot application
-- Upgrade of Swagger API documentation from version v1.2 to v2.0 and OpenAPI v3.0
-- Executing a complete switch of data management of all customer sensitive data from NFS to S3 storage
-- Refactoring and maintenance of existing code base and architecture
-- Documentation and quality assurance of developed solutions
-- Development and maintenance of CI pipelines
-- Support in release management
-
-<br>
-
-#### November 2017 – July 2021
-#### **Software Engineer** @ <a href="https://www.dracoon.com/en/home">DRACOON GmbH</a>
-
-<br>
-
-#### July 2016 – November 2017
-#### **Junior Software Engineer** @ <a href="https://www.dracoon.com/en/home">SSP Europe GmbH</a>
-
-<div class="tech-stack right">
-{% capture badges %}
-{% include_relative assets/badges/_jse-dracoon-badges.md %}
-{% endcapture %}
-{{ badges | markdownify }}
-</div>
-
-**Quality Assurance**
-
-- Writing unit / integration tests
-- Quality assurance of a JSON / REST-API
-- Development and maintenance of a python testing framework
-- Project: [Development of an actor-based testing framework](https://github.com/mischcon/Clustering)
-
-<br>
-
-#### May 2017 – October 2017
-#### **Master Thesis** @ <a href="https://www.dracoon.com/en/home">SSP Europe GmbH</a>
-
-<div class="tech-stack right">
-{% capture badges %}
-{% include_relative assets/badges/_mt-dracoon-badges.md %}
-{% endcapture %}
-{{ badges | markdownify }}
-</div>
-
-**Topic: Design secure and user-friendly password policies**
-
-- Design and specification of a password policy concept
-- Implementation of a password policies feature
-- User migration to the new concept
-- Password policies is a working feature and part of the product since then
-
-<br>
-
-#### September 2015 – January 2016
-#### **Internship** @ <a href="https://www.continental.com/en/">Continental AG</a>
-
-<div class="tech-stack right">
-{% capture badges %}
-{% include_relative assets/badges/_i-continental-badges.md %}
-{% endcapture %}
-{{ badges | markdownify }}
-</div>
-
-**Application Development**
-
-- Conception and development of an internal application for the administration of (used) hardware among the employees
-
-<br>
-<hr>
-<br>
-
-### Education
-
-- 2016 – 2017  
-  **M.Sc. Computer Science** @ <a href="https://www.oth-regensburg.de/en/">OTH Regensburg</a>
-
-- 2012 – 2016  
-  **B.Sc. Computer Science** @ <a href="https://www.oth-regensburg.de/en/">OTH Regensburg</a>
-
-- 2009 – 2012  
-  **High School Diploma** @ <a href="https://www.fos-cham.de/">FOS Cham</a>
