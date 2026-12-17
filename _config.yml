@@ -1,7 +1,7 @@
 title: Vladas Maier
 email: vladas.mr@gmail.com
 description: >-
-  Lead Software Engineer in Regensburg. Projects, tools, and creative work.
+  I talk to machines for a living. Projects across software, generative media, and minimal techno.
 
 domain: vlmaier.github.io
 url: https://vlmaier.github.io
@@ -9,6 +9,16 @@ url: https://vlmaier.github.io
 github_username: vlmaier
 linkedin_username: vladas-maier
 rss: rss
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/og-card.png
+        width: 1200
+        height: 630
+        alt: Vladas Maier
 
 plugins:
   - jekyll-feed

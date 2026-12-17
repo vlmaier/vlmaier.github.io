@@ -1,6 +1,5 @@
 ---
 layout: default
-title: Projects
 ---
 <span id="drumMeasurer" aria-hidden="true" class="hero-measurer"></span>
 
@@ -35,7 +34,7 @@ title: Projects
   </h1>
 
   <p class="hero-intro">
-    Lead Software Engineer in Regensburg. A selection of projects, tools, and creative work I have built or maintained outside my day job.
+    A selection of projects, tools, and creative work I have built or maintained over the years.
   </p>
 </section>
 
@@ -127,8 +126,9 @@ title: Projects
 
     <div class="stage-box stage-row-1" style="background: #040609;">
       <div class="stage-glow" style="width: 176px; height: 176px; background: rgba(229, 184, 105, 0.08);"></div>
-      <img src="{{ '/assets/images/heart-of-thorns.jpg' | relative_url }}" alt="Heart of Thorns by Vladas Maier"
-        data-parallax="9" class="thorns-img">
+      <div data-parallax="9" style="height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 10;">
+        <img src="{{ '/assets/images/heart-of-thorns.jpg' | relative_url }}" alt="Heart of Thorns by Vladas Maier" class="thorns-img">
+      </div>
       <canvas id="canvasThornsDust" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20;"></canvas>
       <span class="thorns-caption f-mono">Heart of Thorns</span>
     </div>

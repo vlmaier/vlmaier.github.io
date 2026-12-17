@@ -552,6 +552,12 @@ a {
   stroke: #10B981;
 }
 
+/* Prevent CSS transitions from ever fighting 60fps JS spring parallax */
+[data-parallax] {
+  transition: none !important;
+  will-change: transform;
+}
+
 /* Heart of Thorns Artwork */
 .thorns-img {
   height: 96%;
