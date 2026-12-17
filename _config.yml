@@ -25,8 +25,6 @@ kramdown:
       line_numbers: true
 
 header_pages:
-  - about.md
-  - archive.md
   - privacy-policy.md
 
 tag_page_layout: tag-page

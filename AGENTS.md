@@ -14,8 +14,8 @@ Guidelines for AI coding assistants working in this repository (Vladas Maier's p
 .
 ├── _config.yml                 # Site metadata, kramdown, plugins, header_pages
 ├── index.html                  # Frontdoor projects showcase & 3D cylinder slogan
-├── about.md                    # Personal bio page (/about)
-├── archive.md                  # Archived 2023 blog notes index (/archive)
+├── about.html                  # Personal bio page (/about)
+├── archive.html                # Archived 2023 blog notes index (/archive)
 ├── projects.html               # Legacy /projects redirect to /
 ├── privacy-policy.md           # Legal & privacy policy (/privacy-policy)
 ├── 404.html                    # Custom 404 page
