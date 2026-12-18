@@ -4,10 +4,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06070A">
   {%- seo -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://vlmaier.github.io/#person",
+    "name": "Vladas Maier",
+    "url": "https://vlmaier.github.io",
+    "image": "https://vlmaier.github.io/assets/images/photo.jpeg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Regensburg",
+      "addressCountry": "DE"
+    },
+    "sameAs": [
+      "https://github.com/vlmaier",
+      "https://www.linkedin.com/in/vladas-maier",
+      "https://promptbase.com/profile/vlmaier",
+      "https://www.instagram.com/prompt.artisan/",
+      "https://open.spotify.com/playlist/59KuQSm27IfRylpXxz9KrM",
+      "https://linktr.ee/vlmaier"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css?v=4' | relative_url }}">
   {%- if page.layout == 'post' -%}
   <link rel="stylesheet" href="{{ '/assets/pygments-inkpot.css' | relative_url }}">
   {%- endif -%}

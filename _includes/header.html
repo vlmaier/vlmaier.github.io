@@ -1,7 +1,7 @@
 <header class="site-header">
   <a href="{{ '/' | relative_url }}" class="brand-link">
-    <span class="avatar-frame avatar-sm">
-      <img src="{{ '/assets/images/photo.jpeg' | relative_url }}" alt="Vladas Maier">
+    <span class="avatar-frame avatar-sm" aria-hidden="true">
+      <img src="{{ '/assets/images/photo.jpeg' | relative_url }}" alt="" width="32" height="32" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-name">Vladas Maier</span>
@@ -9,11 +9,17 @@
   </a>
 
   <nav class="nav-pill-group" aria-label="Primary">
+    {%- assign is_projects = false -%}
+    {%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_projects = true -%}{%- endif -%}
+    {%- assign is_about = false -%}
+    {%- if page.url == '/about' or page.url == '/about/' or page.url == '/about.html' -%}{%- assign is_about = true -%}{%- endif -%}
+    {%- assign is_archive = false -%}
+    {%- if page.url == '/archive' or page.url == '/archive/' or page.layout == 'post' or page.layout == 'tag-page' -%}{%- assign is_archive = true -%}{%- endif -%}
     <a href="{{ '/' | relative_url }}"
-       class="nav-pill{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}">Projects</a>
+       class="nav-pill{% if is_projects %} is-active{% endif %}"{% if is_projects %} aria-current="page"{% endif %}>Projects</a>
     <a href="{{ '/about' | relative_url }}"
-       class="nav-pill{% if page.url == '/about' or page.url == '/about/' or page.url == '/about.html' %} is-active{% endif %}">About</a>
+       class="nav-pill{% if is_about %} is-active{% endif %}"{% if is_about %} aria-current="page"{% endif %}>About</a>
     <a href="{{ '/archive' | relative_url }}"
-       class="nav-pill{% if page.url == '/archive' or page.url == '/archive/' or page.layout == 'post' or page.layout == 'tag-page' %} is-active{% endif %}">Archive</a>
+       class="nav-pill{% if is_archive %} is-active{% endif %}"{% if is_archive %} aria-current="page"{% endif %}>Archive</a>
   </nav>
 </header>

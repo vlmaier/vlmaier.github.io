@@ -1,9 +1,11 @@
 /* ==========================================================================
    Vladas Maier — V1 Obsidian Schematic Interactive Engine
-   - 3-step orthogonal 3D cylinder slogan drum (write code -> read code -> talk to machines)
-   - Next Unlock 84% -> 100% hover counter synchronized with emerald ring completion
-   - 60fps damped spring 3D card tilt, specular rim tracking & inner parallax
-   - Ambient dust motes (Heart of Thorns) & 126 BPM crimson waveform (MINIMAL TECHNO)
+   - Desktop cursor physics AND Touch / Scroll-Focus mobile parity:
+     * Touch devices automatically activate cards in the viewport focus band
+       (exploding Steam Deck layers, 84% -> 100% counter, Heart of Thorns zoom,
+       Taski octopus float, and orbiting specular rim reflection)
+     * Touch drag & tap interaction on cards
+     * Keyboard-accessible 3D cylinder slogan replay (Enter / Space / Click)
    ========================================================================== */
 (function () {
   "use strict";
@@ -24,7 +26,7 @@
 
   function measurePhraseWidths() {
     const measurer = document.getElementById("drumMeasurer");
-    if (!measurer) return DRUM_STEPS.map((s) => s.length * 26);
+    if (!measurer) return DRUM_STEPS.map((s) => s.length * 24);
     return DRUM_STEPS.map((phrase) => {
       measurer.textContent = phrase;
       return Math.ceil(measurer.getBoundingClientRect().width) + 2;
@@ -42,7 +44,7 @@
         : "trail-pending";
       const span = `<span class="${cls}">${word}</span>`;
       return i < DRUM_STEPS.length - 1
-        ? `${span}<span class="trail-arrow">&rarr;</span>`
+        ? `${span}<span class="trail-arrow" aria-hidden="true">&rarr;</span>`
         : span;
     }).join("");
   }
@@ -53,7 +55,7 @@
     if (!slot || !rotor) return;
 
     const faces = Array.from(rotor.querySelectorAll(".drum-face"));
-    const radius = Math.max(18, Math.round(slot.getBoundingClientRect().height / 2));
+    const radius = Math.max(14, Math.round(slot.getBoundingClientRect().height / 2));
     const widths = measurePhraseWidths();
 
     faces.forEach((f, i) => {
@@ -70,7 +72,7 @@
     if (!slot || !rotor) return;
 
     const faces = Array.from(rotor.querySelectorAll(".drum-face"));
-    const radius = Math.max(18, Math.round(slot.getBoundingClientRect().height / 2));
+    const radius = Math.max(14, Math.round(slot.getBoundingClientRect().height / 2));
     const widths = measurePhraseWidths();
     const struck = DRUM_STEPS.map(() => false);
 
@@ -96,10 +98,10 @@
     updateDrumTrail(0, struck);
     void rotor.offsetWidth;
 
-    rotor.style.transition = "transform 0.58s cubic-bezier(0.22, 1, 0.36, 1)";
-    slot.style.transition = "width 0.5s cubic-bezier(0.16, 1, 0.3, 1)";
+    rotor.style.transition = "transform 0.54s cubic-bezier(0.22, 1, 0.36, 1)";
+    slot.style.transition = "width 0.46s cubic-bezier(0.16, 1, 0.3, 1)";
 
-    let delay = 550;
+    let delay = 420;
     for (let step = 0; step < DRUM_STEPS.length - 1; step++) {
       drumTimers.push(
         setTimeout(() => {
@@ -113,19 +115,18 @@
         setTimeout(() => {
           const next = step + 1;
           drumStep = next;
-          const rNow = Math.max(18, Math.round(slot.getBoundingClientRect().height / 2));
+          const rNow = Math.max(14, Math.round(slot.getBoundingClientRect().height / 2));
           const wNow = measurePhraseWidths();
           slot.style.width = `${wNow[next]}px`;
           rotor.style.transform = `translateZ(${-rNow}px) rotateX(${next * 90}deg)`;
           updateDrumTrail(next, struck);
-        }, delay + 280)
+        }, delay + 240)
       );
 
-      delay += 920;
+      delay += 800;
     }
   }
 
-  // Expose replay handler for clicks on the drum or trail
   window.playDrumSequence = playDrumSequence;
 
   window.addEventListener("resize", () => {
@@ -134,16 +135,37 @@
   });
 
   // =========================================================================
-  // 60FPS PHYSICS, STEAM DECK 84%->100% HOVER COUNTER & ARTWORK CANVASES
+  // 60FPS PHYSICS + MOBILE TOUCH / SCROLL-VIEWPORT PARITY ENGINE
   // =========================================================================
-  const pointer = { x: 500, y: 300, tx: 500, ty: 300 };
+  const pointer = { x: 500, y: 300, tx: 500, ty: 300, hasMouse: false, touchActive: false };
   const cardSprings = new WeakMap();
   let deckPctValue = 84;
 
   window.addEventListener("mousemove", (e) => {
+    pointer.hasMouse = true;
     pointer.tx = e.clientX;
     pointer.ty = e.clientY;
-  });
+  }, { passive: true });
+
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches[0]) {
+      pointer.touchActive = true;
+      pointer.tx = e.touches[0].clientX;
+      pointer.ty = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches[0]) {
+      pointer.touchActive = true;
+      pointer.tx = e.touches[0].clientX;
+      pointer.ty = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchend", () => {
+    pointer.touchActive = false;
+  }, { passive: true });
 
   function resizeCanvases() {
     const dpr = window.devicePixelRatio || 1;
@@ -156,24 +178,60 @@
     });
   }
 
+  function bindAccessibleReplay(el) {
+    if (!el) return;
+    el.addEventListener("click", playDrumSequence);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        playDrumSequence();
+      }
+    });
+  }
+
   function initInteractiveStage() {
     const slot = document.getElementById("drumSlot");
+    const trail = document.getElementById("drumTrail");
     if (slot) {
-      slot.addEventListener("click", playDrumSequence);
-      const trail = document.getElementById("drumTrail");
-      if (trail) trail.addEventListener("click", playDrumSequence);
+      bindAccessibleReplay(slot);
+      bindAccessibleReplay(trail);
 
+      // Start immediately without blocking on slow mobile network font timeouts;
+      // re-measure cleanly once webfonts finish loading.
+      let started = false;
+      const startOnce = () => {
+        if (started) return;
+        started = true;
+        playDrumSequence();
+      };
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => playDrumSequence());
+        const fallbackTimer = setTimeout(startOnce, 250);
+        document.fonts.ready.then(() => {
+          clearTimeout(fallbackTimer);
+          if (!started) startOnce();
+          else layoutDrumGeometry(drumStep);
+        });
       } else {
-        setTimeout(playDrumSequence, 80);
+        setTimeout(startOnce, 60);
       }
     }
 
-    const deckCard = document.getElementById("cardNextUnlock");
-
     const panels = Array.from(document.querySelectorAll(".kinetic-panel"));
     if (panels.length === 0) return;
+
+    const deckCard = document.getElementById("cardNextUnlock");
+    const deckPctEl = document.getElementById("deckPctText");
+    const isCoarsePointer = () => window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+    // Allow tapping any card on touch devices to toggle its active highlight immediately too
+    let tappedPanel = null;
+    panels.forEach((panel) => {
+      panel.addEventListener("click", (e) => {
+        if (!isCoarsePointer()) return;
+        if (e.target.closest("a, button")) return;
+        tappedPanel = tappedPanel === panel ? null : panel;
+      });
+    });
 
     resizeCanvases();
 
@@ -186,46 +244,83 @@
       rose: Math.random() > 0.5
     }));
 
-    const deckPctEl = document.getElementById("deckPctText");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const bootTimestamp = performance.now();
     let time = 0;
 
     function tick() {
       const dpr = window.devicePixelRatio || 1;
+      const touchMode = isCoarsePointer() && !pointer.hasMouse;
+      const touchReady = (performance.now() - bootTimestamp) > 650;
+      const vh = window.innerHeight || 800;
       time += 0.028;
       pointer.x += (pointer.tx - pointer.x) * 0.12;
       pointer.y += (pointer.ty - pointer.y) * 0.12;
 
-      // Smoothly animate Steam Deck achievement percentage 84% <-> 100% in exact sync with CSS :hover
-      if (deckPctEl && deckCard) {
-        const isHovered = deckCard.matches(":hover");
-        const targetPct = isHovered ? 100 : 84;
-        deckPctValue += (targetPct - deckPctValue) * 0.22;
-        if (Math.abs(targetPct - deckPctValue) < 0.35) deckPctValue = targetPct;
-        const rounded = Math.round(deckPctValue);
-        deckPctEl.textContent = `${rounded}%`;
-        deckPctEl.setAttribute("fill", rounded >= 100 ? "#10B981" : "#FFFFFF");
+      // On touch/mobile devices without a cursor, activate cards cleanly as they enter the viewport focus band
+      let bestTouchPanel = null;
+      if (touchMode && touchReady) {
+        if (tappedPanel) {
+          bestTouchPanel = tappedPanel;
+        } else {
+          const viewCenter = vh * 0.52;
+          let bestDist = Infinity;
+          panels.forEach((p) => {
+            const r = p.getBoundingClientRect();
+            const cardCenter = r.top + r.height * 0.5;
+            const dist = Math.abs(cardCenter - viewCenter);
+            const visible = r.bottom > vh * 0.15 && r.top < vh * 0.88;
+            if (visible && dist < bestDist && dist < vh * 0.44) {
+              bestDist = dist;
+              bestTouchPanel = p;
+            }
+          });
+        }
       }
 
-      // Damped spring 3D tilt & inner parallax
-      panels.forEach((panel) => {
+      panels.forEach((panel, idx) => {
         const r = panel.getBoundingClientRect();
-        const lx = pointer.tx - r.left;
-        const ly = pointer.ty - r.top;
-        panel.style.setProperty("--mx", `${lx}px`);
-        panel.style.setProperty("--my", `${ly}px`);
+        const isFocusedTouch = touchMode && panel === bestTouchPanel;
+        panel.classList.toggle("is-active-touch", isFocusedTouch);
 
-        if (panel.dataset.tilt === "1") {
+        let lx, ly;
+        if (touchMode && !pointer.touchActive) {
+          // Gentle autonomous rim-light orbit on mobile so specular borders & parallax feel alive without a mouse!
+          const angle = time * 0.65 + idx * 1.6;
+          lx = r.width * (0.5 + Math.cos(angle) * 0.42);
+          ly = r.height * (0.5 + Math.sin(angle) * 0.42);
+        } else {
+          lx = pointer.tx - r.left;
+          ly = pointer.ty - r.top;
+        }
+
+        panel.style.setProperty("--mx", `${lx.toFixed(1)}px`);
+        panel.style.setProperty("--my", `${ly.toFixed(1)}px`);
+
+        if (panel.dataset.tilt === "1" && !reducedMotion.matches) {
           let sp = cardSprings.get(panel);
           if (!sp) {
             sp = { rx: 0, ry: 0, px: 0, py: 0 };
             cardSprings.set(panel, sp);
           }
 
-          const inside = lx >= 0 && lx <= r.width && ly >= 0 && ly <= r.height;
-          const targetRx = inside ? ((ly / r.height) - 0.5) * -2.8 : 0;
-          const targetRy = inside ? ((lx / r.width) - 0.5) * 2.8 : 0;
-          const targetPx = inside ? (lx / r.width) - 0.5 : 0;
-          const targetPy = inside ? (ly / r.height) - 0.5 : 0;
+          let targetRx = 0, targetRy = 0, targetPx = 0, targetPy = 0;
+          if (touchMode && !pointer.touchActive) {
+            if (isFocusedTouch) {
+              const sw = Math.sin(time * 0.7 + idx);
+              const cw = Math.cos(time * 0.55 + idx);
+              targetRx = sw * -1.4;
+              targetRy = cw * 1.4;
+              targetPx = cw * 0.35;
+              targetPy = sw * 0.35;
+            }
+          } else {
+            const inside = lx >= 0 && lx <= r.width && ly >= 0 && ly <= r.height;
+            targetRx = inside ? ((ly / r.height) - 0.5) * -2.8 : 0;
+            targetRy = inside ? ((lx / r.width) - 0.5) * 2.8 : 0;
+            targetPx = inside ? (lx / r.width) - 0.5 : 0;
+            targetPy = inside ? (ly / r.height) - 0.5 : 0;
+          }
 
           sp.rx += (targetRx - sp.rx) * 0.11;
           sp.ry += (targetRy - sp.ry) * 0.11;
@@ -245,9 +340,20 @@
         }
       });
 
+      // Steam Deck achievement percentage 84% <-> 100% (works on desktop :hover AND mobile scroll-focus/tap!)
+      if (deckPctEl && deckCard) {
+        const isActive = deckCard.matches(":hover") || deckCard.classList.contains("is-active-touch");
+        const targetPct = isActive ? 100 : 84;
+        deckPctValue += (targetPct - deckPctValue) * 0.22;
+        if (Math.abs(targetPct - deckPctValue) < 0.35) deckPctValue = targetPct;
+        const rounded = Math.round(deckPctValue);
+        deckPctEl.textContent = `${rounded}%`;
+        deckPctEl.setAttribute("fill", rounded >= 100 ? "#10B981" : "#FFFFFF");
+      }
+
       // Ambient dust motes around Heart of Thorns
       const cDust = document.getElementById("canvasThornsDust");
-      if (cDust) {
+      if (cDust && !reducedMotion.matches) {
         const ctx = cDust.getContext("2d");
         const W = cDust.width;
         const H = cDust.height;
@@ -265,7 +371,7 @@
         });
       }
 
-      // Reactive 126 BPM crimson waveform next to Rick & Morty cover
+      // Reactive 126 BPM crimson waveform (sweeps autonomously on touch devices without a mouse!)
       const cAud = document.getElementById("canvasAudio");
       if (cAud) {
         const ctx = cAud.getContext("2d");
@@ -273,22 +379,24 @@
         const H = cAud.height;
         ctx.clearRect(0, 0, W, H);
         const rect = cAud.getBoundingClientRect();
-        const normX = Math.max(0.2, Math.min(0.9, (pointer.x - rect.left) / Math.max(1, rect.width)));
-        const beat = Math.pow((Math.sin(time * 4.3) + 1) * 0.5, 4);
+        const normX = (touchMode && !pointer.touchActive)
+          ? 0.5 + Math.sin(time * 0.55) * 0.32
+          : Math.max(0.2, Math.min(0.9, (pointer.x - rect.left) / Math.max(1, rect.width)));
+        const beat = reducedMotion.matches ? 0.3 : Math.pow((Math.sin(time * 4.3) + 1) * 0.5, 4);
 
-        const padX = 6 * dpr;
+        const padX = 5 * dpr;
         const spanW = Math.max(10, W - padX * 2);
-        const bars = 32;
+        const bars = 28;
         const step = spanW / bars;
 
         for (let i = 0; i < bars; i++) {
           const f = i / bars;
-          const res = Math.exp(-Math.pow(f - normX, 2) / 0.05);
-          const bh = (6 + Math.abs(Math.sin(i * 0.65 - time * 1.9)) * 28 + res * 28 + (i % 4 === 0 ? beat * 16 : 0)) * dpr;
+          const res = Math.exp(-Math.pow(f - normX, 2) / 0.055);
+          const bh = (6 + Math.abs(Math.sin(i * 0.65 - time * 1.9)) * 26 + res * 26 + (i % 4 === 0 ? beat * 15 : 0)) * dpr;
           ctx.fillStyle = res > 0.42
-            ? "rgba(255, 46, 85, 0.8)"
-            : "rgba(255, 46, 85, 0.24)";
-          ctx.fillRect(padX + i * step, H * 0.48 - bh * 0.5, 2.2 * dpr, bh);
+            ? "rgba(255, 46, 85, 0.82)"
+            : "rgba(255, 46, 85, 0.25)";
+          ctx.fillRect(padX + i * step, H * 0.48 - bh * 0.5, 2.1 * dpr, bh);
         }
 
         ctx.beginPath();
@@ -298,8 +406,8 @@
           const u = (x - padX) / spanW;
           const env = Math.sin(u * Math.PI);
           const y = H * 0.48
-            + Math.sin(u * (13 + normX * 12) - time * 2.3) * (15 + beat * 8) * dpr * env
-            + Math.cos(u * 27 + time * 1.4) * (4 * dpr) * env;
+            + Math.sin(u * (13 + normX * 12) - time * 2.3) * (14 + beat * 7) * dpr * env
+            + Math.cos(u * 27 + time * 1.4) * (3.5 * dpr) * env;
           if (x === padX) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }

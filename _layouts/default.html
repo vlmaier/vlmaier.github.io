@@ -2,17 +2,18 @@
 <html lang="en">
   {%- include head.html -%}
   <body class="f-sans">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="site-shell">
-      <div class="ambient-beam"></div>
-      <div class="grain-overlay"></div>
+      <div class="ambient-beam" aria-hidden="true"></div>
+      <div class="grain-overlay" aria-hidden="true"></div>
       <div class="site-container">
         {%- include header.html -%}
-        <main>
+        <main id="main-content" tabindex="-1">
           {{ content }}
         </main>
         {%- include footer.html -%}
       </div>
     </div>
-    <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/site.js?v=4' | relative_url }}" defer></script>
   </body>
 </html>

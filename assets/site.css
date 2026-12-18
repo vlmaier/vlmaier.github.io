@@ -1,6 +1,6 @@
 /* ==========================================================================
    Vladas Maier — V1 Obsidian Schematic Production Stylesheet
-   Zero runtime CSS dependencies; precompiled & GitHub Pages safe.
+   Unified Desktop & Mobile Parity · WCAG 2.2 AA Contrast · Zero Runtime Deps
    ========================================================================== */
 
 *, *::before, *::after {
@@ -14,6 +14,8 @@ html, body {
   color: #F3F4F6;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -22,6 +24,54 @@ html, body {
 
 a {
   color: inherit;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard Skip-to-Content Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #F3F4F6;
+  color: #06070A;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+  outline: 2px solid #E5B869;
+  outline-offset: 2px;
+}
+
+/* Accessible Keyboard Focus Rings */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #E5B869;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
 }
 
 .f-sans {
@@ -77,7 +127,7 @@ a {
   z-index: 10;
   max-width: 1024px;
   margin: 0 auto;
-  padding: 28px 20px 56px;
+  padding: 24px 18px 56px;
 }
 
 @media (min-width: 640px) {
@@ -115,23 +165,24 @@ a {
 }
 
 /* ==========================================================================
-   Header & Navigation
+   Header & Navigation (Single horizontal row on both mobile and desktop)
    ========================================================================== */
 .site-header {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 24px;
+  gap: 10px;
+  padding-bottom: 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
+  min-width: 0;
 }
 
 .avatar-frame {
@@ -164,37 +215,43 @@ a {
   font-weight: 500;
   color: #FFFFFF;
   letter-spacing: -0.015em;
-}
-
-.brand-role {
-  display: none;
-  font-size: 12px;
-  color: #71717A;
-}
-
-@media (min-width: 640px) {
-  .brand-role { display: inline; }
+  white-space: nowrap;
 }
 
 .nav-pill-group {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: 2px;
+  padding: 3px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .nav-pill-group {
+    gap: 4px;
+    padding: 4px;
+  }
 }
 
 .nav-pill {
-  padding: 6px 14px;
+  padding: 5px 11px;
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
-  color: #A1A1AA;
+  color: #A8A8B3;
   border: 1px solid transparent;
   transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .nav-pill {
+    padding: 6px 14px;
+  }
 }
 
 .nav-pill:hover {
@@ -209,11 +266,19 @@ a {
 
 /* ==========================================================================
    Hero & 3D Orthogonal Cylinder Slogan Drum
+   Fluid clamp sizing keeps the full slogan on one stable line on mobile too!
    ========================================================================== */
 .hero-section {
-  padding-top: 40px;
-  padding-bottom: 44px;
+  padding-top: 36px;
+  padding-bottom: 40px;
   max-width: 896px;
+}
+
+@media (min-width: 640px) {
+  .hero-section {
+    padding-top: 40px;
+    padding-bottom: 44px;
+  }
 }
 
 .drum-trail {
@@ -221,17 +286,28 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  color: #71717A;
+  font-size: 11.5px;
+  color: #93939E;
+  background: transparent;
+  border: 0;
+  padding: 0;
   cursor: pointer;
   user-select: none;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .drum-trail {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
 }
 
 .trail-struck {
   text-decoration: line-through;
-  text-decoration-color: rgba(229, 184, 105, 0.72);
-  color: #52525B;
+  text-decoration-color: rgba(229, 184, 105, 0.82);
+  color: #8E8E9A;
 }
 
 .trail-active {
@@ -239,16 +315,16 @@ a {
 }
 
 .trail-pending {
-  color: #52525B;
+  color: #8E8E9A;
 }
 
 .trail-arrow {
-  color: #3F3F46;
+  color: #82828E;
 }
 
 .hero-heading {
   margin: 0;
-  font-size: 36px;
+  font-size: clamp(23.5px, 6.7vw, 60px);
   font-weight: 500;
   letter-spacing: -0.04em;
   display: flex;
@@ -259,14 +335,8 @@ a {
   line-height: 1.16;
 }
 
-@media (min-width: 640px) {
-  .hero-heading {
-    font-size: 60px;
-  }
-}
-
 .hero-measurer {
-  font-size: 36px;
+  font-size: clamp(23.5px, 6.7vw, 60px);
   font-weight: 500;
   letter-spacing: -0.04em;
   pointer-events: none;
@@ -275,12 +345,6 @@ a {
   left: 0;
   white-space: nowrap;
   opacity: 0;
-}
-
-@media (min-width: 640px) {
-  .hero-measurer {
-    font-size: 60px;
-  }
 }
 
 .hero-token {
@@ -367,21 +431,24 @@ a {
 }
 
 .hero-intro {
-  margin: 20px 0 0;
-  font-size: 14px;
+  margin: 18px 0 0;
+  font-size: 14.5px;
   line-height: 1.65;
-  color: #A1A1AA;
+  color: #A8A8B3;
   max-width: 672px;
 }
 
 @media (min-width: 640px) {
   .hero-intro {
+    margin-top: 20px;
     font-size: 16px;
   }
 }
 
 /* ==========================================================================
    2×2 Architectural Bento Grid & Cards
+   Both `:hover` (desktop) AND `.is-active-touch` (mobile scroll/touch focus)
+   trigger identical animations!
    ========================================================================== */
 .bento-grid {
   display: grid;
@@ -399,7 +466,7 @@ a {
 .kinetic-panel {
   position: relative;
   border-radius: 16px;
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.012) 100%);
@@ -408,6 +475,12 @@ a {
   transform-style: preserve-3d;
   will-change: transform;
   transition: border-color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .kinetic-panel {
+    padding: 24px;
+  }
 }
 
 .kinetic-panel::before {
@@ -453,20 +526,29 @@ a {
   z-index: 3;
 }
 
-.kinetic-panel:hover .corner-tick { border-color: rgba(255, 255, 255, 0.42); }
+.kinetic-panel:hover .corner-tick,
+.kinetic-panel.is-active-touch .corner-tick {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
 .tick-tl { top: 8px; left: 8px; border-top: 1px solid; border-left: 1px solid; }
 .tick-tr { top: 8px; right: 8px; border-top: 1px solid; border-right: 1px solid; }
 .tick-bl { bottom: 8px; left: 8px; border-bottom: 1px solid; border-left: 1px solid; }
 .tick-br { bottom: 8px; right: 8px; border-bottom: 1px solid; border-right: 1px solid; }
-.kinetic-panel:hover .tick-tl { transform: translate(-1.5px, -1.5px); }
-.kinetic-panel:hover .tick-tr { transform: translate(1.5px, -1.5px); }
-.kinetic-panel:hover .tick-bl { transform: translate(-1.5px, 1.5px); }
-.kinetic-panel:hover .tick-br { transform: translate(1.5px, 1.5px); }
+
+.kinetic-panel:hover .tick-tl,
+.kinetic-panel.is-active-touch .tick-tl { transform: translate(-1.5px, -1.5px); }
+.kinetic-panel:hover .tick-tr,
+.kinetic-panel.is-active-touch .tick-tr { transform: translate(1.5px, -1.5px); }
+.kinetic-panel:hover .tick-bl,
+.kinetic-panel.is-active-touch .tick-bl { transform: translate(-1.5px, 1.5px); }
+.kinetic-panel:hover .tick-br,
+.kinetic-panel.is-active-touch .tick-br { transform: translate(1.5px, 1.5px); }
 
 .card-header {
   position: relative;
   z-index: 10;
-  height: 28px;
+  min-height: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -477,16 +559,25 @@ a {
 .card-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-weight: 500;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .card-badge {
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 9999px;
-  font-size: 12px;
+  font-size: 11.5px;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .card-badge {
+    padding: 2px 10px;
+    font-size: 12px;
+  }
 }
 
 .badge-neutral {
@@ -498,7 +589,7 @@ a {
 .badge-muted {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  color: #A1A1AA;
+  color: #B4B4BE;
 }
 
 .badge-gold {
@@ -536,23 +627,36 @@ a {
   pointer-events: none;
 }
 
-/* Exploding 3-Layer Steam Deck Schematic */
-.explode-wrap .layer-back { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease; }
-.explode-wrap .layer-mid  { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.explode-wrap .layer-top  { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.explode-wrap:hover .layer-back { transform: translate(-12px, 10px) scale(0.97); opacity: 0.55; }
-.explode-wrap:hover .layer-mid  { transform: translate(0, -2px); }
-.explode-wrap:hover .layer-top  { transform: translate(12px, -12px) scale(1.03); }
+/* Exploding 3-Layer Steam Deck Schematic (Hover on Desktop + Scroll/Tap Active on Mobile) */
+.explode-wrap .layer-back { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease; }
+.explode-wrap .layer-mid  { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+.explode-wrap .layer-top  { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.explode-wrap:hover .layer-back,
+.explode-wrap.is-active-touch .layer-back {
+  transform: translate(-12px, 10px) scale(0.97);
+  opacity: 0.55;
+}
+.explode-wrap:hover .layer-mid,
+.explode-wrap.is-active-touch .layer-mid {
+  transform: translate(0, -2px);
+}
+.explode-wrap:hover .layer-top,
+.explode-wrap.is-active-touch .layer-top {
+  transform: translate(12px, -12px) scale(1.03);
+}
+
 .explode-wrap .ring-progress {
   stroke-dasharray: 95 114;
   transition: stroke-dasharray 0.62s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
 }
-.explode-wrap:hover .ring-progress {
+.explode-wrap:hover .ring-progress,
+.explode-wrap.is-active-touch .ring-progress {
   stroke-dasharray: 114 114;
   stroke: #10B981;
 }
 
-/* Prevent CSS transitions from ever fighting 60fps JS spring parallax */
+/* Prevent CSS transitions from fighting 60fps JS spring parallax */
 [data-parallax] {
   transition: none !important;
   will-change: transform;
@@ -560,10 +664,10 @@ a {
 
 /* Heart of Thorns Artwork */
 .thorns-img {
-  width: 110%;
-  height: 108%;
+  width: auto;
+  height: 106%;
   max-width: none;
-  object-fit: cover;
+  object-fit: contain;
   user-select: none;
   pointer-events: none;
   position: relative;
@@ -571,7 +675,8 @@ a {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.kinetic-panel:hover .thorns-img {
+.kinetic-panel:hover .thorns-img,
+.kinetic-panel.is-active-touch .thorns-img {
   transform: scale(1.045);
 }
 
@@ -583,30 +688,43 @@ a {
   font-size: 10.5px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  color: rgba(229, 184, 105, 0.9);
+  background: rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E5B869;
   pointer-events: none;
 }
 
-/* Minimal Techno Soundstage */
+/* Minimal Techno Soundstage (Proportionally scaled so mobile matches desktop!) */
 .techno-stage {
   background: #080C13;
-  padding: 14px;
+  padding: 12px;
   justify-content: flex-start;
   gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .techno-stage {
+    padding: 14px;
+  }
 }
 
 .techno-cover-frame {
   position: relative;
   z-index: 10;
-  width: 144px;
-  height: 144px;
+  width: 116px;
+  height: 116px;
   flex-shrink: 0;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid rgba(255, 46, 85, 0.30);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 480px) {
+  .techno-cover-frame {
+    width: 144px;
+    height: 144px;
+  }
 }
 
 .techno-cover-frame img {
@@ -630,13 +748,51 @@ a {
 .techno-quote {
   position: absolute;
   bottom: 4px;
-  right: 6px;
-  font-size: 10.5px;
-  color: #71717A;
+  right: 4px;
+  font-size: 10px;
+  color: #93939E;
+  white-space: nowrap;
   pointer-events: none;
 }
 
-/* Taski Stage */
+@media (min-width: 480px) {
+  .techno-quote {
+    right: 6px;
+    font-size: 10.5px;
+  }
+}
+
+/* Taski Stage (Visible gamification chips on BOTH mobile and desktop!) */
+.taski-stage-inner {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .taski-stage-inner {
+    gap: 16px;
+  }
+}
+
+.taski-logo-box {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .taski-logo-box {
+    width: 96px;
+    height: 96px;
+  }
+}
+
 .taski-octopus {
   width: 100%;
   height: 100%;
@@ -647,30 +803,40 @@ a {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
-.kinetic-panel:hover .taski-octopus {
+.kinetic-panel:hover .taski-octopus,
+.kinetic-panel.is-active-touch .taski-octopus {
   transform: translateY(-4px) scale(1.06) rotate(-2deg);
   filter: saturate(1.06) contrast(1.08) drop-shadow(0 18px 26px rgba(235, 101, 36, 0.38));
 }
 
 .taski-chips {
-  display: none;
+  display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 11px;
+  gap: 7px;
+  font-size: 10.5px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 480px) {
   .taski-chips {
-    display: flex;
+    gap: 8px;
+    font-size: 11px;
   }
 }
 
 .taski-chip {
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 8px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .taski-chip {
+    padding: 6px 10px;
+    gap: 8px;
+  }
 }
 
 /* Card Copy & Action Row */
@@ -692,7 +858,7 @@ a {
   margin: 8px 0 0;
   font-size: 13.5px;
   line-height: 1.62;
-  color: #A1A1AA;
+  color: #A8A8B3;
 }
 
 .card-actions {
@@ -703,18 +869,24 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+}
+
+@media (min-width: 480px) {
+  .card-actions {
+    gap: 8px;
+  }
 }
 
 .action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   height: 34px;
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1;
   background: rgba(255, 255, 255, 0.04);
@@ -723,6 +895,14 @@ a {
   transition: all 0.18s ease;
   text-decoration: none;
   white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .action-btn {
+    gap: 6px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
 }
 
 .action-btn:hover {
@@ -742,9 +922,10 @@ a {
 }
 
 .utilities-label {
+  margin: 0 0 14px;
   font-size: 12px;
-  color: #71717A;
-  margin-bottom: 14px;
+  font-weight: 400;
+  color: #93939E;
 }
 
 .utilities-grid {
@@ -797,7 +978,7 @@ a {
 }
 
 .utility-lang {
-  color: #71717A;
+  color: #93939E;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -807,14 +988,14 @@ a {
   margin: 0;
   font-size: 12px;
   line-height: 1.58;
-  color: #A1A1AA;
+  color: #A8A8B3;
 }
 
 /* ==========================================================================
-   About, Archive, Legal & Archived Blog Post Prose
+   About, Archive, Legal & Archived Blog Post Prose (WCAG AA Contrast)
    ========================================================================== */
 .narrow-wrap {
-  padding: 48px 0 24px;
+  padding: 44px 0 24px;
   max-width: 672px;
   margin: 0 auto;
 }
@@ -841,7 +1022,7 @@ a {
 .about-sub {
   margin: 4px 0 0;
   font-size: 14px;
-  color: #A1A1AA;
+  color: #A8A8B3;
 }
 
 .about-footer-bar {
@@ -854,12 +1035,12 @@ a {
   justify-content: space-between;
   gap: 12px;
   font-size: 14px;
-  color: #A1A1AA;
+  color: #A8A8B3;
 }
 
 .archive-kicker {
   font-size: 12px;
-  color: #71717A;
+  color: #93939E;
   margin-bottom: 10px;
 }
 
@@ -904,11 +1085,10 @@ a {
 
 .archive-post-date {
   font-size: 12px;
-  color: #71717A;
+  color: #93939E;
   flex-shrink: 0;
 }
 
-/* Prose styling for About, Privacy Policy, and Archived 2023 Posts */
 .prose-obsidian {
   font-size: 15.5px;
   line-height: 1.72;
@@ -940,7 +1120,7 @@ a {
   color: #E5B869;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(229, 184, 105, 0.4);
+  text-decoration-color: rgba(229, 184, 105, 0.45);
 }
 
 .prose-obsidian a:hover {
@@ -986,7 +1166,7 @@ a {
   padding: 8px 16px;
   border-left: 2px solid #E5B869;
   background: rgba(255, 255, 255, 0.025);
-  color: #A1A1AA;
+  color: #A8A8B3;
 }
 
 .prose-obsidian hr {
@@ -1020,7 +1200,6 @@ a {
   border-radius: 8px;
 }
 
-/* Legacy post image classes preserved for archived 2023 posts */
 .meme {
   display: block;
   margin: 18px auto;
@@ -1050,7 +1229,7 @@ a {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.09);
   font-size: 12px;
-  color: #A1A1AA;
+  color: #A8A8B3;
   text-decoration: none;
   margin-bottom: 24px;
 }
@@ -1067,7 +1246,7 @@ a {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #A1A1AA;
+  color: #A8A8B3;
   text-decoration: none !important;
   margin-right: 6px;
 }
@@ -1078,7 +1257,7 @@ a {
 }
 
 /* ==========================================================================
-   Footer
+   Footer (WCAG AA Contrast >= 5.8:1)
    ========================================================================== */
 .site-footer {
   margin-top: 56px;
@@ -1090,30 +1269,35 @@ a {
   justify-content: space-between;
   gap: 12px;
   font-size: 12px;
-  color: #71717A;
+  color: #93939E;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .footer-links {
+    gap: 16px;
+  }
 }
 
 .footer-links a,
 .footer-legal {
-  color: #71717A;
+  color: #93939E;
   text-decoration: none;
   transition: color 0.18s ease;
 }
 
 .footer-links a:hover,
 .footer-legal:hover {
-  color: #D4D4D8;
+  color: #F3F4F6;
 }
 
-/* Icon sizing helpers */
 .ic-16 { width: 16px; height: 16px; flex-shrink: 0; }
 .ic-14 { width: 14px; height: 14px; flex-shrink: 0; }
-.ic-12 { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.65; }
+.ic-12 { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.7; }
 .aima-mark { height: 14px; width: auto; object-fit: contain; opacity: 0.95; flex-shrink: 0; }
