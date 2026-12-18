@@ -25,11 +25,19 @@
   }
 
   function measurePhraseWidths() {
+    const rotor = document.getElementById("drumRotor");
+    if (rotor) {
+      const faces = Array.from(rotor.querySelectorAll(".drum-face"));
+      if (faces.length === DRUM_STEPS.length) {
+        const widths = faces.map((f) => Math.ceil(f.offsetWidth));
+        if (widths.every((w) => w > 10)) return widths;
+      }
+    }
     const measurer = document.getElementById("drumMeasurer");
     if (!measurer) return DRUM_STEPS.map((s) => s.length * 24);
     return DRUM_STEPS.map((phrase) => {
       measurer.textContent = phrase;
-      return Math.ceil(measurer.getBoundingClientRect().width) + 2;
+      return Math.ceil(measurer.getBoundingClientRect().width);
     });
   }
 
@@ -42,9 +50,9 @@
         : i === activeStep
         ? "trail-active"
         : "trail-pending";
-      const span = `<span class="${cls}">${word}</span>`;
+      const span = `<span class="trail-item ${cls}" data-text="${word}"></span>`;
       return i < DRUM_STEPS.length - 1
-        ? `${span}<span class="trail-arrow" aria-hidden="true">&rarr;</span>`
+        ? `${span}<span class="trail-arrow data-label" data-text="\u2192" aria-hidden="true"></span>`
         : span;
     }).join("");
   }
@@ -307,12 +315,10 @@
           let targetRx = 0, targetRy = 0, targetPx = 0, targetPy = 0;
           if (touchMode && !pointer.touchActive) {
             if (isFocusedTouch) {
-              const sw = Math.sin(time * 0.7 + idx);
-              const cw = Math.cos(time * 0.55 + idx);
-              targetRx = sw * -1.4;
-              targetRy = cw * 1.4;
-              targetPx = cw * 0.35;
-              targetPy = sw * 0.35;
+              // Keep card outer frame 100% centered/unrotated at rest on mobile;
+              // gently float only the inner parallax layers!
+              targetPx = Math.cos(time * 0.55 + idx) * 0.28;
+              targetPy = Math.sin(time * 0.7 + idx) * 0.28;
             }
           } else {
             const inside = lx >= 0 && lx <= r.width && ly >= 0 && ly <= r.height;

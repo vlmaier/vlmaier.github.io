@@ -268,15 +268,25 @@ main:focus {
    Hero & 3D Orthogonal Cylinder Slogan Drum
    Fluid clamp sizing keeps the full slogan on one stable line on mobile too!
    ========================================================================== */
-.hero-section {
+.hero-top {
   padding-top: 36px;
+}
+
+@media (min-width: 640px) {
+  .hero-top {
+    padding-top: 40px;
+  }
+}
+
+.hero-section {
+  padding-top: 0;
   padding-bottom: 40px;
   max-width: 896px;
 }
 
 @media (min-width: 640px) {
   .hero-section {
-    padding-top: 40px;
+    padding-top: 0;
     padding-bottom: 44px;
   }
 }
@@ -320,6 +330,38 @@ main:focus {
 
 .trail-arrow {
   color: #82828E;
+}
+
+.drum-face-ghost::before {
+  content: attr(data-text);
+  background: linear-gradient(180deg, #FFFFFF 24%, rgba(255, 255, 255, 0.66) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.trail-item::before {
+  content: attr(data-text);
+}
+
+.data-label::before {
+  content: attr(data-text);
+}
+
+@media (max-width: 479px) {
+  .data-label[data-short]::before {
+    content: attr(data-short);
+  }
+}
+
+.card-brand {
+  overflow: hidden;
+}
+
+@media (max-width: 359px) {
+  .card-brand .data-label {
+    display: none;
+  }
 }
 
 .hero-heading {
@@ -452,9 +494,10 @@ main:focus {
    ========================================================================== */
 .bento-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -465,6 +508,9 @@ main:focus {
 
 .kinetic-panel {
   position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -546,6 +592,7 @@ main:focus {
 .kinetic-panel.is-active-touch .tick-br { transform: translate(1.5px, 1.5px); }
 
 .card-header {
+  order: 1;
   position: relative;
   z-index: 10;
   min-height: 28px;
@@ -606,6 +653,7 @@ main:focus {
 
 /* Visual Stages */
 .stage-box {
+  order: 2;
   position: relative;
   z-index: 10;
   margin: 16px 0;
@@ -662,12 +710,13 @@ main:focus {
   will-change: transform;
 }
 
-/* Heart of Thorns Artwork */
+/* Heart of Thorns Artwork (Opaque widescreen #000000 frame) */
 .thorns-img {
-  width: auto;
-  height: 106%;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
   object-fit: contain;
+  display: block;
   user-select: none;
   pointer-events: none;
   position: relative;
@@ -840,13 +889,10 @@ main:focus {
 }
 
 /* Card Copy & Action Row */
-.card-body {
+.card-title {
+  order: 3;
   position: relative;
   z-index: 10;
-  flex: 1;
-}
-
-.card-title {
   margin: 0;
   font-size: 20px;
   font-weight: 500;
@@ -855,13 +901,23 @@ main:focus {
 }
 
 .card-desc {
+  order: 4;
+  position: relative;
+  z-index: 10;
+  flex: 1;
   margin: 8px 0 0;
   font-size: 13.5px;
   line-height: 1.62;
   color: #A8A8B3;
 }
 
+.card-desc a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .card-actions {
+  order: 5;
   position: relative;
   z-index: 10;
   padding-top: 20px;
@@ -930,8 +986,9 @@ main:focus {
 
 .utilities-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -941,6 +998,10 @@ main:focus {
 }
 
 .utility-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   padding: 16px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.02);
@@ -962,15 +1023,30 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  margin-bottom: 6px;
+  font-weight: 500;
+  margin: 0 0 6px;
 }
 
 .utility-name {
+  margin: 0;
+  font-size: 12px;
   color: #E4E4E7;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.utility-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.utility-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
 }
 
 .utility-card:hover .utility-name {
@@ -1300,4 +1376,4 @@ main:focus {
 .ic-16 { width: 16px; height: 16px; flex-shrink: 0; }
 .ic-14 { width: 14px; height: 14px; flex-shrink: 0; }
 .ic-12 { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.7; }
-.aima-mark { height: 14px; width: auto; object-fit: contain; opacity: 0.95; flex-shrink: 0; }
+.aima-mark { display: inline-block; width: 50px; height: 14px; background: url("/assets/images/aima-logo.png") no-repeat left center / contain; opacity: 0.95; flex-shrink: 0; }
