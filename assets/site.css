@@ -560,23 +560,19 @@ a {
 
 /* Heart of Thorns Artwork */
 .thorns-img {
-  height: 96%;
-  width: auto;
-  object-fit: contain;
+  width: 110%;
+  height: 108%;
+  max-width: none;
+  object-fit: cover;
   user-select: none;
   pointer-events: none;
   position: relative;
   z-index: 10;
-  mix-blend-mode: lighten;
-  mask-image: radial-gradient(ellipse 78% 92% at 50% 50%, #000 56%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 92% at 50% 50%, #000 56%, transparent 98%);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
-  filter: contrast(1.06) brightness(1.02);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .kinetic-panel:hover .thorns-img {
   transform: scale(1.045);
-  filter: contrast(1.08) brightness(1.06);
 }
 
 .thorns-caption {
